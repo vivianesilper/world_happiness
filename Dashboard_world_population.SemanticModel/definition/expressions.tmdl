@@ -1,0 +1,9 @@
+expression 'DirectLake - lh_gold' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/8def6b68-8759-485c-b905-2d0cde5a5bea/c610c8f5-cc81-4ce0-887e-60bc314a60a0", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 4471ed7a-8966-4128-bae3-886ca8c1b198
+
+	annotation PBI_IncludeFutureArtifacts = False
+

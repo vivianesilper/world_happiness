@@ -1,0 +1,85 @@
+table dim_pais
+	lineageTag: 0c5a35aa-df97-46e7-933c-a041e067a24f
+	sourceLineageTag: [dbo].[dim_pais]
+
+	column cca3
+		dataType: string
+		isHidden
+		lineageTag: e1c25c70-1413-4f52-8165-87a69c8821c1
+		sourceLineageTag: cca3
+		summarizeBy: none
+		sourceColumn: cca3
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais
+		dataType: string
+		lineageTag: ecac991b-1fed-4049-a8a4-cde7ca77f40e
+		sourceLineageTag: pais
+		summarizeBy: none
+		sourceColumn: pais
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column capital
+		dataType: string
+		lineageTag: e6572661-1756-4c81-801d-bef853bc91e7
+		sourceLineageTag: capital
+		summarizeBy: none
+		sourceColumn: capital
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_continente
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 708e4a11-2f8d-4906-a2a6-039449842658
+		sourceLineageTag: sk_continente
+		summarizeBy: none
+		sourceColumn: sk_continente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_km2
+		dataType: int64
+		formatString: 0
+		lineageTag: 0170e059-5c13-48c9-98a9-c2a1c800f735
+		sourceLineageTag: area_km2
+		summarizeBy: sum
+		sourceColumn: area_km2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_carga
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 5da87e58-bbbe-4a1b-8ab8-5dbd75e87721
+		sourceLineageTag: data_carga
+		summarizeBy: none
+		sourceColumn: data_carga
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_pais = entity
+		mode: directLake
+		source
+			entityName: dim_pais
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+
+	changedProperty = IsHidden
+

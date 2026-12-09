@@ -1,0 +1,76 @@
+table fato_populacao
+	lineageTag: dd908d95-927e-4064-816c-ae6430d2a82f
+	sourceLineageTag: [dbo].[fato_populacao]
+
+	measure 'População prevista 2026' = SUMX(VALUES(dim_pais[pais]), VAR p22 = CALCULATE(SUM(fato_populacao[populacao]), REMOVEFILTERS(dim_ano), fato_populacao[ano] = 2022) VAR p20 = CALCULATE(SUM(fato_populacao[populacao]), REMOVEFILTERS(dim_ano), fato_populacao[ano] = 2020) RETURN IF(p20 > 0, p22 * (p22 / p20) ^ 2))
+		formatString: #,0
+		lineageTag: da1ee1e0-664f-428e-b615-4d592fceab5b
+
+		changedProperty = FormatString
+
+	measure 'Populacao 2022' = CALCULATE(SUM(fato_populacao[populacao]), FILTER(fato_populacao, fato_populacao[ano] = 2022))
+		formatString: 0
+		lineageTag: ad7985ce-7171-4e3c-89ab-71cce03ec9b8
+
+		changedProperty = Name
+
+	column cca3
+		dataType: string
+		isHidden
+		lineageTag: f4aa6fac-87b6-4373-a319-7ab17f6d7ec4
+		sourceLineageTag: cca3
+		summarizeBy: none
+		sourceColumn: cca3
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: f42773a9-3739-461c-bc69-8e87d84ab319
+		sourceLineageTag: ano
+		summarizeBy: none
+		sourceColumn: ano
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column populacao
+		dataType: int64
+		formatString: #,0
+		lineageTag: cba7d5bc-88e7-41d1-b65d-55c00dadbb30
+		sourceLineageTag: populacao
+		summarizeBy: sum
+		sourceColumn: populacao
+
+		changedProperty = IsHidden
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_carga
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: c11c29f7-beb8-4dca-a6db-777122fe14d7
+		sourceLineageTag: data_carga
+		summarizeBy: none
+		sourceColumn: data_carga
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_populacao = entity
+		mode: directLake
+		source
+			entityName: fato_populacao
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+
+	changedProperty = IsHidden
+

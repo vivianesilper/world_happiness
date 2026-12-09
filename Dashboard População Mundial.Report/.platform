@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard População Mundial"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c1bd094b-bfe9-4fcf-a23e-f6612a541d17"
+  }
+}

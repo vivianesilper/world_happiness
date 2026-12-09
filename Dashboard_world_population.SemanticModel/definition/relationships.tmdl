@@ -1,0 +1,16 @@
+relationship cb164a35-0446-442d-2831-18ea4a660de4
+	fromColumn: fato_populacao.ano
+	toColumn: dim_ano.ano
+
+relationship f3adaf11-e159-18d6-bee2-207c701c745c
+	fromColumn: fato_populacao.cca3
+	toColumn: dim_pais.cca3
+
+relationship 6f3d8c13-a387-54ec-2872-865a9e828ad1
+	fromColumn: dim_pais.sk_continente
+	toColumn: dim_continente.sk_continente
+
+relationship 5adccde3-a43c-1e13-7691-96bf5de82126
+	fromColumn: fato_indicadores_2022.cca3
+	toColumn: dim_pais.cca3
+

@@ -1,0 +1,46 @@
+table dim_continente
+	lineageTag: a605b372-4e70-4d58-8ce0-eb2d2bcba6c0
+	sourceLineageTag: [dbo].[dim_continente]
+
+	column continente
+		dataType: string
+		lineageTag: 75d79515-2403-4e7a-9af8-6fbfc6d69365
+		sourceLineageTag: continente
+		summarizeBy: none
+		sourceColumn: continente
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_continente
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2639b14a-e2e9-456f-8d00-8844c314d36d
+		sourceLineageTag: sk_continente
+		summarizeBy: none
+		sourceColumn: sk_continente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_carga
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: a5277113-086b-4a91-86fb-87d7636b8329
+		sourceLineageTag: data_carga
+		summarizeBy: none
+		sourceColumn: data_carga
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_continente = entity
+		mode: directLake
+		source
+			entityName: dim_continente
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

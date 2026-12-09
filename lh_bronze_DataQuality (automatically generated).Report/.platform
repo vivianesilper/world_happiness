@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "lh_bronze_DataQuality (automatically generated)",
+    "description": "Materialized Lake View Data Quality Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "92b771ac-97b8-adf9-422e-cee14fcca3f5"
+  }
+}

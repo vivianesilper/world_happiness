@@ -1,0 +1,89 @@
+table fato_indicadores_2022
+	lineageTag: 3ca9a88c-6a19-440c-a085-3da399985589
+	sourceLineageTag: [dbo].[fato_indicadores_2022]
+
+	column cca3
+		dataType: string
+		isHidden
+		lineageTag: 3164f99a-0b4f-40c9-85c3-e10567d44f6d
+		sourceLineageTag: cca3
+		summarizeBy: none
+		sourceColumn: cca3
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 62892437-ca56-4dab-aaa6-cbdfeb5c0d76
+		sourceLineageTag: rank
+		summarizeBy: sum
+		sourceColumn: rank
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column densidade_km2
+		dataType: double
+		lineageTag: be4573e2-e66d-4874-8c7a-3e89a3945119
+		sourceLineageTag: densidade_km2
+		summarizeBy: sum
+		sourceColumn: densidade_km2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column taxa_crescimento
+		dataType: double
+		lineageTag: 2c74928f-f5b6-47c6-bc2f-7da59bf13b37
+		sourceLineageTag: taxa_crescimento
+		summarizeBy: sum
+		sourceColumn: taxa_crescimento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column percentual_populacao_mundial
+		dataType: double
+		lineageTag: 9a538413-4bb1-4d61-add2-a4b3a70563c0
+		sourceLineageTag: percentual_populacao_mundial
+		summarizeBy: sum
+		sourceColumn: percentual_populacao_mundial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_carga
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: f2c579e2-0d90-4928-975d-faf6f67d091f
+		sourceLineageTag: data_carga
+		summarizeBy: none
+		sourceColumn: data_carga
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_indicadores_2022 = entity
+		mode: directLake
+		source
+			entityName: fato_indicadores_2022
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+
+	changedProperty = IsHidden
+

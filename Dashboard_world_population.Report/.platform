@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard_world_population"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3a2d2146-6786-44f9-8509-abc7056d2c75"
+  }
+}
